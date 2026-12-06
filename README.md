@@ -1,8 +1,7 @@
 # qa-automation-playwright
 
-Proyecto de pruebas automatizadas de interfaz con Playwright. Incluye una
-prueba sanity para comprobar que la pantalla inicial de SauceDemo carga y
-presenta sus elementos principales.
+Proyecto de pruebas funcionales de interfaz con Playwright sobre
+[SauceDemo](https://www.saucedemo.com/).
 
 ## Tecnologías
 
@@ -51,8 +50,22 @@ Para ejecutar las pruebas mostrando las ventanas del navegador:
 npx playwright test --headed
 ```
 
-## Sanity Test
+Para ejecutar un archivo o escenario de forma individual:
 
-La prueba `tests/sanity.spec.ts` abre SauceDemo usando la `baseURL` definida en
-`playwright.config.ts`. Comprueba que el campo de usuario (`Username`) y el
-botón `Login` estén visibles. No realiza el inicio de sesión.
+```bash
+npx playwright test tests/saucedemo.spec.ts
+npx playwright test -g "shows the SauceDemo login form"
+```
+
+## Pruebas incluidas
+
+- `tests/sanity.spec.ts`: comprueba que se muestren el campo `Username` y el
+  botón `Login`.
+- `tests/saucedemo.spec.ts`: verifica el inicio de sesión válido, el mensaje de
+  error ante credenciales inválidas y la incorporación de un producto al
+  carrito.
+
+Cada prueba navega a SauceDemo de manera independiente. Los flujos que requieren
+inicio de sesión usan la cuenta de demostración pública `standard_user` /
+`secret_sauce`; no se requieren credenciales personales ni configuración
+adicional.
